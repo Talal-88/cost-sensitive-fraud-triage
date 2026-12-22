@@ -1,4 +1,4 @@
-"""Package scaffold and dependency constraint checks."""
+"""Package scaffold, CI workflow, and dependency constraint checks."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import ast
 from pathlib import Path
 
 import src
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,3 +44,15 @@ def test_no_pandas_imported_in_source() -> None:
                 assert node.module.split(".")[0] != "pandas", (
                     f"Forbidden pandas import in {py_file}"
                 )
+
+
+def test_github_actions_ci_workflow_is_valid() -> None:
+    ci_file = REPO_ROOT / ".github" / "workflows" / "ci.yml"
+    assert ci_file.is_file()
+    workflow = yaml.safe_load(ci_file.read_text(encoding="utf-8"))
+    assert isinstance(workflow, dict)
+    steps = workflow["jobs"]["quality-and-tests"]["steps"]
+    commands = [step.get("run", "") for step in steps]
+    assert any("ruff check" in cmd for cmd in commands)
+    assert any("pytest" in cmd for cmd in commands)
+    assert any("src.data.pipeline" in cmd for cmd in commands)

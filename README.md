@@ -1,23 +1,81 @@
 # Cost-Sensitive Fraud Risk & Conformal Triage Engine
 
-Production-style payment fraud decision engine combining out-of-core `Polars`/`DuckDB` data processing, calibrated gradient boosting, split-conformal uncertainty sets, and capacity-constrained dollar-loss triage (`AUTO_APPROVE`, `TRIAGE`, `AUTO_BLOCK`).
+Payment risk systems do not classify transactions at a static `0.5` probability cutoff—they route payments across **`AUTO_APPROVE`**, **`TRIAGE`** (step-up authentication / manual review), and **`AUTO_BLOCK`** under asymmetric dollar costs, uncertainty bounds, and daily analyst capacity caps. This repository implements an end-to-end risk decision engine engineered to run natively on a 16 GB laptop (`< 1 GB` peak RAM, `n_jobs = 6`, zero background daemons).
 
-## Hardware & Engineering Guardrails
+```mermaid
+flowchart LR
+    A["IEEE-CIS CSVs / Synthetic Drift Stream"] --> B["Polars Zstd Parquet (float32 / int32)"]
+    B --> C["Strict Chronological Split (60 / 15 / 10 / 15)"]
+    C --> D["DuckDB Cross-Split Integrity Audit"]
+    D --> E["Downstream Features, Calibration & Conformal Triage"]
+```
 
-- **Out-of-core data processing:** Raw CSVs are stream-converted into Zstd-compressed `.parquet` (`float64` -> `float32`, `int64` -> `int32`) using `Polars` and `DuckDB` with zero `pandas` ingestion and `< 1 GB` peak RAM.
-- **CPU thread cap:** Parallel jobs are strictly capped at `n_jobs = 6` across training and evaluation to preserve responsiveness on 8-core workstations without thermal throttling.
-- **Zero-daemon native stack:** Managed entirely via `uv` (`pyproject.toml`) with embedded `DuckDB` / `SQLite` storage.
+## Hardware & Systems Guardrails
 
-## Quickstart
+1. **Zero-Pandas out-of-core ingestion:** Raw CSVs are stream-converted to Zstd-compressed `.parquet` (`float64` -> `float32`, `int64` -> `int32`) lazily via `Polars` and audited via `DuckDB` SQL queries.
+2. **Hard CPU thread cap:** Thread pools (`POLARS_MAX_THREADS`, `OMP_NUM_THREADS`, model `n_jobs`) are strictly capped at `6` (validated by `Pydantic v2` in `configs/policy.yaml`; `-1` is rejected) so 2 physical cores remain free on an 8-core CPU.
+3. **Explicit memory reclamation:** Pipeline stages explicitly delete intermediate frames, run `gc.collect()`, and enforce `< 1024 MiB` process RSS budgets (`psutil`).
+
+## Quickstart (PowerShell / Cross-Platform `uv`)
+
+Install locked dependencies:
 
 ```powershell
 uv sync --dev
 ```
+
+Generate the 100,000-transaction chronological synthetic payment stream (with injected late-window concept drift) and materialize the `60 / 15 / 10 / 15` temporal splits:
+
+```powershell
+uv run python -m src.data.pipeline --mode synthetic --n-rows 100000
+```
+
+Or stream-convert raw Kaggle IEEE-CIS CSVs (`train_transaction.csv` + optional `train_identity.csv`) directly to downcast `.parquet` splits:
+
+```powershell
+uv run python -m src.data.pipeline --mode ieee --transaction-csv data/raw/train_transaction.csv --identity-csv data/raw/train_identity.csv
+```
+
+Run lint, format verification, and unit tests:
 
 ```powershell
 uv run ruff check .
 ```
 
 ```powershell
-uv run pytest
+uv run ruff format --check .
 ```
+
+```powershell
+uv run pytest -v
+```
+
+## Stage A Chronological Split Verification (Measured Run)
+
+Measured on a 100,000-row synthetic stream (`seed = 42`, Windows 11, Ryzen 7 7730U, peak verified process RSS `163.4 MiB`):
+
+| Split Window | Share | Rows | Fraud Rate | `TransactionDT` Range (s) | Role |
+| :--- | ---: | ---: | ---: | :--- | :--- |
+| `train` | 60.0% | 60,000 | 5.56% | `[86,400, 4,750,211]` | Model fitting |
+| `calibration` | 15.0% | 15,000 | 5.80% | `[4,750,306, 5,915,999]` | Post-hoc probability calibration & conformal quantiles |
+| `policy` | 10.0% | 10,000 | 5.75% | `[5,916,030, 6,695,308]` | Dollar-cost & review-capacity threshold tuning |
+| `test` | 15.0% | 15,000 | 6.39% | `[6,695,377, 7,859,365]` | Out-of-time evaluation & injected concept-drift stream |
+
+## Repository Structure
+
+```text
+configs/policy.yaml         # Validated hardware caps, split ratios, conformal alpha, and dollar costs
+src/config.py               # Pydantic v2 policy schema & constraint validators
+src/runtime.py              # Thread-pool pinning, gc.collect(), and RSS memory budget checks
+src/data/schemas.py         # Canonical schema contracts & lazy Parquet health summaries
+src/data/ingest.py          # Streaming CSV-to-Parquet converter (float32/int32 downcasting)
+src/data/synthetic.py       # Deterministic payment stream generator with late-window concept drift
+src/data/splitter.py        # Strict 60/15/10/15 chronological splitter + DuckDB SQL audit
+src/data/pipeline.py        # Unified Stage A CLI entrypoint (synthetic & IEEE-CIS modes)
+tests/                      # Pytest suite enforcing zero-Pandas rule, schema contracts, and splits
+.github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
+```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
