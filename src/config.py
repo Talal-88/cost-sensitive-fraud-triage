@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import os
 from pathlib import Path
 from typing import Literal
@@ -48,6 +49,7 @@ class PathsConfig(BaseModel):
     raw_dir: Path = Path("data/raw")
     processed_dir: Path = Path("data/processed")
     splits_dir: Path = Path("data/splits")
+    features_dir: Path = Path("data/features")
     artifacts_dir: Path = Path("artifacts")
     shadow_db_path: Path = Path("artifacts/shadow_predictions.sqlite3")
 
@@ -62,6 +64,9 @@ class PathsConfig(BaseModel):
             ),
             splits_dir=(
                 self.splits_dir if self.splits_dir.is_absolute() else root / self.splits_dir
+            ),
+            features_dir=(
+                self.features_dir if self.features_dir.is_absolute() else root / self.features_dir
             ),
             artifacts_dir=(
                 self.artifacts_dir
@@ -92,6 +97,41 @@ class SplitRatiosConfig(BaseModel):
         if abs(total - 1.0) > 1e-6:
             msg = f"Chronological split proportions must sum to 1.0, got {total:.6f}"
             raise ValueError(msg)
+        return self
+
+
+class FeaturesConfig(BaseModel):
+    """Point-in-time behavioral feature lookback windows and Bayesian priors."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rolling_windows: dict[str, int] = Field(
+        default_factory=lambda: {
+            "10m": 600,
+            "1h": 3600,
+            "24h": 86400,
+            "7d": 604800,
+        }
+    )
+    prior_smoothing_weight: float = Field(default=5.0, gt=0.0, le=100.0)
+    cold_start_time_gap_sec: float = Field(default=604800.0, gt=0.0)
+
+    @model_validator(mode="after")
+    def _validate_rolling_windows(self) -> FeaturesConfig:
+        if not self.rolling_windows:
+            msg = "rolling_windows must define at least one lookback window"
+            raise ValueError(msg)
+        durations = list(self.rolling_windows.values())
+        if any(sec <= 0 for sec in durations):
+            msg = f"All rolling window durations must be positive seconds, got {durations}"
+            raise ValueError(msg)
+        for prev_sec, next_sec in itertools.pairwise(durations):
+            if prev_sec >= next_sec:
+                msg = (
+                    "rolling_windows must be ordered strictly ascending by duration in seconds, "
+                    f"got {self.rolling_windows}"
+                )
+                raise ValueError(msg)
         return self
 
 
@@ -151,6 +191,7 @@ class EnginePolicy(BaseModel):
     hardware: HardwareConfig
     paths: PathsConfig
     splits: SplitRatiosConfig
+    features: FeaturesConfig = Field(default_factory=FeaturesConfig)
     conformal: ConformalConfig
     costs: CostMatrixConfig
     triage: TriagePolicyConfig

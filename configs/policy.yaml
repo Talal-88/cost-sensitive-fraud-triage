@@ -10,6 +10,7 @@ paths:
   raw_dir: data/raw
   processed_dir: data/processed
   splits_dir: data/splits
+  features_dir: data/features
   artifacts_dir: artifacts
   shadow_db_path: artifacts/shadow_predictions.sqlite3
 
@@ -18,6 +19,15 @@ splits:
   calibration: 0.15
   policy: 0.10
   test: 0.15
+
+features:
+  rolling_windows:
+    10m: 600
+    1h: 3600
+    24h: 86400
+    7d: 604800
+  prior_smoothing_weight: 5.0
+  cold_start_time_gap_sec: 604800.0
 
 conformal:
   alpha: 0.05
