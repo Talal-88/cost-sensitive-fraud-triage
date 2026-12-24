@@ -47,3 +47,6 @@ jobs:
 
       - name: Smoke-test Stage A temporal feature pipeline
         run: uv run python -m src.features.pipeline
+
+      - name: Smoke-test Stage B modeling and calibration pipeline
+        run: uv run python -m src.models.pipeline

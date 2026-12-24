@@ -57,3 +57,4 @@ def test_github_actions_ci_workflow_is_valid() -> None:
     assert any("pytest" in cmd for cmd in commands)
     assert any("src.data.pipeline" in cmd for cmd in commands)
     assert any("src.features.pipeline" in cmd for cmd in commands)
+    assert any("src.models.pipeline" in cmd for cmd in commands)
