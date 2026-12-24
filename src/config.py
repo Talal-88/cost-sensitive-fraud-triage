@@ -11,6 +11,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 DecisionLabel = Literal["AUTO_APPROVE", "TRIAGE", "AUTO_BLOCK"]
+CalibratorMethod = Literal["isotonic", "platt", "venn_abers"]
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_POLICY_PATH = REPO_ROOT / "configs" / "policy.yaml"
@@ -135,6 +136,23 @@ class FeaturesConfig(BaseModel):
         return self
 
 
+class ModelingConfig(BaseModel):
+    """Stage B gradient boosting and post-hoc calibration settings."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    val_tail_fraction: float = Field(default=0.15, gt=0.05, lt=0.40)
+    default_calibrator: CalibratorMethod = "isotonic"
+    n_estimators: int = Field(default=450, ge=20, le=3000)
+    early_stopping_rounds: int = Field(default=40, ge=5, le=300)
+    champion_learning_rate: float = Field(default=0.045, gt=0.001, le=0.5)
+    champion_num_leaves: int = Field(default=31, ge=7, le=255)
+    champion_scale_pos_weight: float = Field(default=3.5, ge=1.0, le=50.0)
+    challenger_learning_rate: float = Field(default=0.03, gt=0.001, le=0.5)
+    challenger_num_leaves: int = Field(default=63, ge=7, le=255)
+    challenger_scale_pos_weight: float = Field(default=2.0, ge=1.0, le=50.0)
+
+
 class ConformalConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -192,6 +210,7 @@ class EnginePolicy(BaseModel):
     paths: PathsConfig
     splits: SplitRatiosConfig
     features: FeaturesConfig = Field(default_factory=FeaturesConfig)
+    models: ModelingConfig = Field(default_factory=ModelingConfig)
     conformal: ConformalConfig
     costs: CostMatrixConfig
     triage: TriagePolicyConfig

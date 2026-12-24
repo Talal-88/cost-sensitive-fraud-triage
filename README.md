@@ -43,6 +43,12 @@ Materialize the 58 leak-free point-in-time behavioral features (`10m / 1h / 24h 
 uv run python -m src.features.pipeline
 ```
 
+Train the Stage B heuristic baseline, regularized `LightGBM` (`n_jobs = 6`) Champion v1 & Challenger v2 models, and post-hoc probability calibrators (`Isotonic`, `Platt`, `Venn-ABERS`):
+
+```powershell
+uv run python -m src.models.pipeline
+```
+
 Run lint, format verification, and unit tests:
 
 ```powershell
@@ -84,7 +90,15 @@ src/features/velocity.py    # Past-only 10m/1h/24h/7d rolling velocity & burst a
 src/features/spend.py       # Train-anchored Bayesian historical spend ratios, z-scores, missingness
 src/features/cardinality.py # Past-only device/email/region distinct counts & switch flags
 src/features/pipeline.py    # Narrow-projection out-of-core feature materializer CLI
-tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and splits
+src/features/audit.py       # Mathematical prefix/future-perturbation causal leakage verifier
+src/models/preprocessing.py # Zero-Pandas Polars-to-Float32 encoder with train-only vocabularies
+src/models/heuristic.py     # Transparent domain-rule fraud risk baseline
+src/models/lgbm.py          # Regularized LightGBM trainer (n_jobs<=6, temporal early stopping)
+src/models/tuning.py        # Thread-bounded sequential Optuna hyperparameter search
+src/models/calibration.py   # Post-hoc Isotonic, log-odds Platt, and Venn-ABERS calibrators
+src/models/metrics.py       # PR-AUC, ROC-AUC, Brier Score, uniform/quantile ECE & reliability bins
+src/models/pipeline.py      # Unified Stage B training, calibration & artifact registry CLI
+tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and models
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```
 
