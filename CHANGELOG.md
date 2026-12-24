@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- **Feature Policy Configuration (`configs/policy.yaml`, `src/config.py`):** Added typed `FeaturesConfig` validating ascending rolling lookback windows (`10m`, `1h`, `24h`, `7d`), Bayesian smoothing weight, and cold-start recency gaps.
+- **Causal Entity Keys & Recency Signals (`src/features/temporal.py`):** Added strict `(TransactionDT, TransactionID)` causal order checks, composite billing-account keys, `TransactionID`-isolated null sentinels, cyclical time-of-day features, and past-only entity recency gaps.
+- **Past-Only Rolling Velocity (`src/features/velocity.py`):** Added microsecond tie-broken `closed='left'` `Polars` rolling transaction counts, dollar volume sums, and burst acceleration ratios across `10m`, `1h`, `24h`, and `7d` windows for card, account, and device entities.
+- **Leak-Free Historical Spend Baselines (`src/features/spend.py`):** Implemented train-split-anchored Bayesian-smoothed past card and account spend means, spend ratios, prior z-scores, cents/round-dollar features, and telemetry missingness flags.
+- **Entity Cardinality & Novelty (`src/features/cardinality.py`):** Added vectorized $O(N)$ past-only distinct device, email domain, and billing-region counters per card, established-profile switch flags, and cross-card device-sharing cardinality.
+- **Narrow-Projection Split Materializer & Causal Auditor (`src/features/pipeline.py`, `src/features/audit.py`):** Added out-of-core feature split materialization (`python -m src.features.pipeline`), `DuckDB` output audit, CI pipeline smoke verification, and mathematical causal invariance checks (`python -m src.features.audit`) verifying prefix truncation, adversarial future mutation, and target-label independence across all 58 features.
+
+### Fixed
+
+- **Cross-Platform SIMD Float32 Trig Stability (`src/features/temporal.py`, `src/features/audit.py`):** Stabilized cyclical hour trigonometry in 53-bit `Float64` prior to `Float32` cast and aligned float invariance comparisons to `1e-6` ULP bounds across AVX2/SSE vector-width boundaries.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
