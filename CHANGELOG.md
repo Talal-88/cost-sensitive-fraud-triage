@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- **Zero-Pandas Float32 Feature Encoder (`src/models/preprocessing.py`):** Added `TabularFeatureEncoder` mapping `Polars` frames directly to contiguous `Float32` matrices using train-only categorical vocabularies (`0.0` unseen fallback, `NaN` missing routing) while excluding `TransactionID`, `TransactionDT`, and target columns.
+- **Heuristic Rule Baseline (`src/models/heuristic.py`):** Added a domain-rule fraud scorer combining high-ticket thresholds, rapid `10m`/`1h` velocity bursts, spend-ratio spikes, and device/email switch signals.
+- **Regularized LightGBM Trainer (`src/models/lgbm.py`):** Implemented temporal `LightGBM` training (`n_jobs <= 6`) with chronological inner-tail PR-AUC early stopping for Champion v1 and Challenger v2 models.
+- **Thread-Bounded Optuna Tuner (`src/models/tuning.py`):** Added sequential `Optuna` TPE search (`study n_jobs=1` x `LightGBM n_jobs<=6`) preventing nested OpenMP thread oversubscription.
+- **3-Way Post-Hoc Probability Calibration (`src/models/calibration.py`):** Implemented Isotonic Regression, log-odds Platt scaling, and inductive Venn-ABERS multi-probability calibration fitted strictly on the held-out `Calibration (15%)` split.
+- **Ranking & Calibration Diagnostics (`src/models/metrics.py`, `src/models/pipeline.py`):** Added PR-AUC, ROC-AUC, log-loss, Brier Score, uniform/quantile ECE, and reliability diagram binning, serialized `champion_bundle.joblib` and `challenger_bundle.joblib`, and added Stage B smoke verification to GitHub Actions CI.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

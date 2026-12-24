@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cost-sensitive-fraud-triage"
-version = "0.2.0"
+version = "0.3.0"
 description = "Cost-Sensitive Fraud Risk & Conformal Triage Engine"
 readme = "README.md"
 license = { file = "LICENSE" }
