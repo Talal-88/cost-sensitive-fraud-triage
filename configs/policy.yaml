@@ -1,0 +1,35 @@
+project:
+  name: cost-sensitive-fraud-triage
+  random_seed: 42
+
+hardware:
+  n_jobs: 6
+  max_ram_mb: 1024
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  splits_dir: data/splits
+  artifacts_dir: artifacts
+  shadow_db_path: artifacts/shadow_predictions.sqlite3
+
+splits:
+  train: 0.60
+  calibration: 0.15
+  policy: 0.10
+  test: 0.15
+
+conformal:
+  alpha: 0.05
+
+costs:
+  chargeback_fee_usd: 15.0
+  margin_rate: 0.10
+  review_unit_cost_usd: 2.50
+  residual_fraud_rate: 0.05
+
+triage:
+  max_daily_review_rate: 0.02
+  selective_shap_decisions:
+    - TRIAGE
+    - AUTO_BLOCK
