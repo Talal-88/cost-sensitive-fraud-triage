@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
 import polars as pl
 from pydantic import BaseModel, ConfigDict
 
@@ -42,10 +43,28 @@ def _diff_feature_columns(
     left: pl.DataFrame,
     right: pl.DataFrame,
     feature_cols: tuple[str, ...],
+    *,
+    float_atol: float = 1e-6,
+    float_rtol: float = 1e-6,
 ) -> list[str]:
+    """Compare feature columns exactly for integers and within 1e-6 SIMD ULP bounds for Float32."""
     violators: list[str] = []
     for col in feature_cols:
-        if not left[col].equals(right[col]):
+        l_ser = left[col]
+        r_ser = right[col]
+        if l_ser.dtype.is_float():
+            if l_ser.null_count() != r_ser.null_count():
+                violators.append(col)
+                continue
+            if not np.allclose(
+                l_ser.to_numpy(),
+                r_ser.to_numpy(),
+                rtol=float_rtol,
+                atol=float_atol,
+                equal_nan=True,
+            ):
+                violators.append(col)
+        elif not l_ser.equals(r_ser):
             violators.append(col)
     return violators
 

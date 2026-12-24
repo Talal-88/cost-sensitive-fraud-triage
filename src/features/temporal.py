@@ -124,13 +124,13 @@ def add_recency_features(
 ) -> pl.LazyFrame:
     """Compute cyclical time-of-day signals and past-only entity recency gaps."""
     two_pi_over_24 = 2.0 * math.pi / 24.0
-    hour_frac = (pl.col("TransactionDT") % 86_400).cast(pl.Float32) / 3600.0
+    hour_frac_f64 = (pl.col("TransactionDT").cast(pl.Float64) % 86_400.0) / 3600.0
     cold_gap = pl.lit(cold_start_time_gap_sec, dtype=pl.Float32)
 
     lf = lf.with_columns(
-        (hour_frac * two_pi_over_24).sin().cast(pl.Float32).alias("tx_hour_sin"),
-        (hour_frac * two_pi_over_24).cos().cast(pl.Float32).alias("tx_hour_cos"),
-        ((hour_frac >= 1.0) & (hour_frac <= 5.5)).cast(pl.Int32).alias("tx_is_night"),
+        (hour_frac_f64 * two_pi_over_24).sin().cast(pl.Float32).alias("tx_hour_sin"),
+        (hour_frac_f64 * two_pi_over_24).cos().cast(pl.Float32).alias("tx_hour_cos"),
+        ((hour_frac_f64 >= 1.0) & (hour_frac_f64 <= 5.5)).cast(pl.Int32).alias("tx_is_night"),
         ((pl.col("TransactionDT") // 86_400) % 7).cast(pl.Int32).alias("tx_day_of_week"),
         pl.int_range(0, pl.len(), dtype=pl.Int32).over("card1").alias("card_prior_tx_count"),
         (pl.col("TransactionDT") - pl.col("TransactionDT").shift(1).over("card1"))

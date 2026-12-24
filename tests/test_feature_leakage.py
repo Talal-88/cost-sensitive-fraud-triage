@@ -68,9 +68,10 @@ def test_same_second_arrival_sequence_never_leaks_subsequent_retry() -> None:
     )
 
     priors = SpendPriors(mean_amt=40.0, std_amt=20.0)
-    # Cutoff at index 4 cuts right between txID=4 (t=200_000) and txID=5 (also t=200_000!).
-    report = audit_causal_invariance(base_df, cutoff_index=4, priors=priors, strict=True)
-    assert report.passed
+    # Cutoff across SIMD vector-width boundaries (3, 4, 7, 8) including tied t=200_000 rows.
+    for cutoff in (3, 4, 7, 8):
+        report = audit_causal_invariance(base_df, cutoff_index=cutoff, priors=priors, strict=True)
+        assert report.passed
 
     # Also verify txID=4 saw txID=3 (same-second earlier arrival).
     out = engineer_temporal_features(base_df, priors=priors)
