@@ -29,6 +29,18 @@ features:
   prior_smoothing_weight: 5.0
   cold_start_time_gap_sec: 604800.0
 
+models:
+  val_tail_fraction: 0.15
+  default_calibrator: isotonic
+  n_estimators: 450
+  early_stopping_rounds: 40
+  champion_learning_rate: 0.045
+  champion_num_leaves: 31
+  champion_scale_pos_weight: 3.5
+  challenger_learning_rate: 0.03
+  challenger_num_leaves: 63
+  challenger_scale_pos_weight: 2.0
+
 conformal:
   alpha: 0.05
 
