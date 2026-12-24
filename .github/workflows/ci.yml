@@ -44,3 +44,6 @@ jobs:
 
       - name: Smoke-test Stage A synthetic data pipeline
         run: uv run python -m src.data.pipeline --mode synthetic --n-rows 20000
+
+      - name: Smoke-test Stage A temporal feature pipeline
+        run: uv run python -m src.features.pipeline

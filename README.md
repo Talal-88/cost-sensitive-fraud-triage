@@ -7,7 +7,8 @@ flowchart LR
     A["IEEE-CIS CSVs / Synthetic Drift Stream"] --> B["Polars Zstd Parquet (float32 / int32)"]
     B --> C["Strict Chronological Split (60 / 15 / 10 / 15)"]
     C --> D["DuckDB Cross-Split Integrity Audit"]
-    D --> E["Downstream Features, Calibration & Conformal Triage"]
+    D --> E["Polars Point-in-Time Features (58 Signals)"]
+    E --> F["Calibration & Conformal Triage"]
 ```
 
 ## Hardware & Systems Guardrails
@@ -34,6 +35,12 @@ Or stream-convert raw Kaggle IEEE-CIS CSVs (`train_transaction.csv` + optional `
 
 ```powershell
 uv run python -m src.data.pipeline --mode ieee --transaction-csv data/raw/train_transaction.csv --identity-csv data/raw/train_identity.csv
+```
+
+Materialize the 58 leak-free point-in-time behavioral features (`10m / 1h / 24h / 7d` rolling velocities, Bayesian-smoothed historical spend ratios, entity recency, and device/email/region cardinalities) across all splits:
+
+```powershell
+uv run python -m src.features.pipeline
 ```
 
 Run lint, format verification, and unit tests:
@@ -72,7 +79,12 @@ src/data/ingest.py          # Streaming CSV-to-Parquet converter (float32/int32 
 src/data/synthetic.py       # Deterministic payment stream generator with late-window concept drift
 src/data/splitter.py        # Strict 60/15/10/15 chronological splitter + DuckDB SQL audit
 src/data/pipeline.py        # Unified Stage A CLI entrypoint (synthetic & IEEE-CIS modes)
-tests/                      # Pytest suite enforcing zero-Pandas rule, schema contracts, and splits
+src/features/temporal.py    # Causal entity keys, cyclical time, and point-in-time recency gaps
+src/features/velocity.py    # Past-only 10m/1h/24h/7d rolling velocity & burst acceleration
+src/features/spend.py       # Train-anchored Bayesian historical spend ratios, z-scores, missingness
+src/features/cardinality.py # Past-only device/email/region distinct counts & switch flags
+src/features/pipeline.py    # Narrow-projection out-of-core feature materializer CLI
+tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and splits
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```
 
