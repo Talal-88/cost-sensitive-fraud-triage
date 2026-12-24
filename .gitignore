@@ -37,6 +37,8 @@ data/processed/*
 !data/processed/.gitkeep
 data/splits/*
 !data/splits/.gitkeep
+data/features/*
+!data/features/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
 *.parquet
