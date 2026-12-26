@@ -50,3 +50,6 @@ jobs:
 
       - name: Smoke-test Stage B modeling and calibration pipeline
         run: uv run python -m src.models.pipeline
+
+      - name: Smoke-test Stage C conformal triage and ablation pipeline
+        run: uv run python -m src.decision.pipeline
