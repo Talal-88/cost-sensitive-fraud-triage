@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-26
+
+### Added
+
+- **Pydantic v2 Serving Contracts (`src/serving/schemas.py`):** Added typed `/score`, `/health`, and `/metrics` request/response schemas enforcing `TreeSHAP` exclusion on `AUTO_APPROVE` decisions.
+- **Selective TreeSHAP Explainer (`src/serving/explainer.py`):** Added `SelectiveTreeShapExplainer` computing C++ `TreeExplainer` attributions exclusively on `TRIAGE` and `AUTO_BLOCK` traffic and mapping top-3 positive risk drivers into plain-English analyst reason codes.
+- **Zero-Daemon SQLite (WAL) Shadow Store (`src/serving/shadow.py`):** Implemented thread-safe `SQLite (WAL)` persistence for live Champion v1 vs. Shadow Challenger v2 predictions, rolling decision rates, and `p50 / p95 / p99` latency telemetry.
+- **Champion-Challenger Scoring Engine (`src/serving/engine.py`, `src/models/preprocessing.py`):** Built `FraudScoringEngine` with cold-start behavioral defaults, a bit-exact single-row `Float32` fast-path encoder (`transform_single_dict`), canonical `__main__`-safe bundle loading, and fault-isolated Challenger shadow execution.
+- **FastAPI Endpoints & Traffic Replay (`src/serving/app.py`, `src/serving/replay.py`):** Exposed `POST /score` (with `BackgroundTasks` shadow logging), `GET /health`, and `GET /metrics`, plus an out-of-time traffic replay CLI (`python -m src.serving.replay`) verified in GitHub Actions CI.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
