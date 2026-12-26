@@ -55,6 +55,18 @@ Run Stage C split-conformal calibration (`MAPIE` + Mondrian class-conditional se
 uv run python -m src.decision.pipeline
 ```
 
+Replay out-of-time transactions through the Stage D Champion + Shadow Challenger scoring engine (populating `artifacts/shadow_predictions.sqlite3` and measuring single-request `p50 / p95 / p99` latency + selective `TreeSHAP` rate):
+
+```powershell
+uv run python -m src.serving.replay --limit 500
+```
+
+Start the `FastAPI` scoring service (`POST /score`, `GET /health`, `GET /metrics`):
+
+```powershell
+uv run uvicorn src.serving.app:app --host 127.0.0.1 --port 8000
+```
+
 Run lint, format verification, and unit tests:
 
 ```powershell
@@ -108,8 +120,15 @@ src/decision/conformal.py   # Split-conformal set wrapper (MAPIE LAC & Mondrian 
 src/decision/costs.py       # Asymmetric expected dollar-loss matrix & ex-post realized ledger
 src/decision/triage.py      # Capacity-capped (<=2.0%) 3-way triage router & Policy hurdle tuner
 src/decision/ablation.py    # 4-system ablation benchmark normalized per 100k transactions
+src/decision/frontier.py    # Review-capacity Pareto ROI frontier analyzer
 src/decision/pipeline.py    # Unified Stage C decision bundle & ablation report CLI
-tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and models
+src/serving/schemas.py      # Pydantic v2 contracts (/score, /health, /metrics)
+src/serving/explainer.py    # Selective TreeSHAP reason mapper (TRIAGE & AUTO_BLOCK only)
+src/serving/shadow.py       # Zero-daemon SQLite (WAL) Champion/Challenger shadow store
+src/serving/engine.py       # Champion-Challenger inference & conformal routing coordinator
+src/serving/app.py          # FastAPI service with lifespan loading & BackgroundTasks shadow log
+src/serving/replay.py       # Out-of-time traffic replay & latency benchmark CLI
+tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and API
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```
 

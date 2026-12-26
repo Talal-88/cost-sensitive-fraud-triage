@@ -419,4 +419,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from src.models.pipeline import main as _cli_main
+
+    _cli_main()

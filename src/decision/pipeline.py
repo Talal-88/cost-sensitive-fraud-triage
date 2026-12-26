@@ -325,4 +325,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from src.decision.pipeline import main as _cli_main
+
+    _cli_main()
