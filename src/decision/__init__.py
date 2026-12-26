@@ -17,6 +17,7 @@ if TYPE_CHECKING:
         compute_expected_loss_table,
         evaluate_realized_dollars,
     )
+    from src.decision.frontier import CapacityFrontierPoint, sweep_review_capacity_frontier
     from src.decision.pipeline import DecisionEngineBundle, StageCReport, run_decision_pipeline
     from src.decision.triage import (
         BatchTriageResult,
@@ -28,6 +29,7 @@ __all__ = [
     "AblationRow",
     "BatchTriageResult",
     "CapacityConformalTriageRouter",
+    "CapacityFrontierPoint",
     "ConformalCoverageSummary",
     "ConformalFraudPredictor",
     "DecisionEngineBundle",
@@ -40,6 +42,7 @@ __all__ = [
     "render_ablation_markdown_table",
     "run_ablation_benchmark",
     "run_decision_pipeline",
+    "sweep_review_capacity_frontier",
 ]
 
 
@@ -61,6 +64,10 @@ def __getattr__(name: str) -> Any:
         from src.decision import costs
 
         return getattr(costs, name)
+    if name in {"CapacityFrontierPoint", "sweep_review_capacity_frontier"}:
+        from src.decision import frontier
+
+        return getattr(frontier, name)
     if name in {"DecisionEngineBundle", "StageCReport", "run_decision_pipeline"}:
         from src.decision import pipeline
 
