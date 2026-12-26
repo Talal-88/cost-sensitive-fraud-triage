@@ -53,3 +53,6 @@ jobs:
 
       - name: Smoke-test Stage C conformal triage and ablation pipeline
         run: uv run python -m src.decision.pipeline
+
+      - name: Smoke-test Stage D serving traffic replay
+        run: uv run python -m src.serving.replay --limit 200

@@ -59,3 +59,4 @@ def test_github_actions_ci_workflow_is_valid() -> None:
     assert any("src.features.pipeline" in cmd for cmd in commands)
     assert any("src.models.pipeline" in cmd for cmd in commands)
     assert any("src.decision.pipeline" in cmd for cmd in commands)
+    assert any("src.serving.replay" in cmd for cmd in commands)
