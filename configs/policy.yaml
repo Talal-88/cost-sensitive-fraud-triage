@@ -43,6 +43,7 @@ models:
 
 conformal:
   alpha: 0.05
+  strategy: mondrian
 
 costs:
   chargeback_fee_usd: 15.0

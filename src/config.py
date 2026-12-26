@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 DecisionLabel = Literal["AUTO_APPROVE", "TRIAGE", "AUTO_BLOCK"]
 CalibratorMethod = Literal["isotonic", "platt", "venn_abers"]
+ConformalStrategy = Literal["mondrian", "mapie_lac"]
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_POLICY_PATH = REPO_ROOT / "configs" / "policy.yaml"
@@ -157,6 +158,7 @@ class ConformalConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     alpha: float = Field(default=0.05, gt=0.0, lt=0.5)
+    strategy: ConformalStrategy = "mondrian"
 
     @property
     def confidence_level(self) -> float:
