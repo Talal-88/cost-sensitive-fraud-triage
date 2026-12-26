@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -110,6 +111,43 @@ class TabularFeatureEncoder:
         projected = df.select(select_exprs)
         matrix = projected.to_numpy()
         return np.ascontiguousarray(matrix, dtype=np.float32)
+
+    def transform_single_dict(
+        self,
+        row_mapping: Mapping[str, float | int | str | None],
+    ) -> np.ndarray:
+        """Encode a single-transaction dictionary directly to a (1, F) Float32 array.
+
+        Produces bit-for-bit identical output to `transform(1_row_polars_df)` while
+        avoiding per-request Polars DataFrame construction overhead on low-latency APIs.
+        """
+        if not self._fitted:
+            msg = "TabularFeatureEncoder must be fitted before calling transform_single_dict()"
+            raise RuntimeError(msg)
+
+        out = np.empty((1, len(self.feature_names)), dtype=np.float32)
+        cat_set = set(self.categorical_columns)
+
+        for idx, col_name in enumerate(self.feature_names):
+            if col_name not in row_mapping:
+                msg = f"Input mapping missing expected feature key: '{col_name}'"
+                raise KeyError(msg)
+            val = row_mapping[col_name]
+            if col_name in cat_set:
+                if val is None:
+                    out[0, idx] = np.nan
+                else:
+                    cleaned = str(val).strip()
+                    if cleaned == "":
+                        out[0, idx] = np.nan
+                    else:
+                        out[0, idx] = np.float32(self.vocabularies[col_name].get(cleaned, 0))
+            else:
+                if val is None or isinstance(val, str):
+                    out[0, idx] = np.nan if val is None else np.float32(float(val))
+                else:
+                    out[0, idx] = np.float32(val)
+        return out
 
     def fit_transform(self, train_df: pl.DataFrame) -> np.ndarray:
         return self.fit(train_df).transform(train_df)

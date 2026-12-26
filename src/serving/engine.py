@@ -140,17 +140,7 @@ class FraudScoringEngine:
         needed_cols = self.champion.encoder.feature_names
 
         if all(col in merged for col in needed_cols):
-            cat_set = set(self.champion.encoder.categorical_columns)
-            row_df = pl.DataFrame(
-                {
-                    col: pl.Series(
-                        [merged[col]],
-                        dtype=pl.String if col in cat_set else pl.Float32,
-                    )
-                    for col in needed_cols
-                }
-            )
-            x_row = self.champion.encoder.transform(row_df)
+            x_row = self.champion.encoder.transform_single_dict(merged)
             return x_row, merged
 
         # Cold-start fallback: compute single-row causal defaults, then overlay explicit context.
@@ -182,18 +172,10 @@ class FraudScoringEngine:
         )
         cold_dict = cold_df.row(0, named=True)
         cold_dict.update(request.behavioral_context)
+        for col in needed_cols:
+            cold_dict.setdefault(col, None)
 
-        cat_set = set(self.champion.encoder.categorical_columns)
-        final_df = pl.DataFrame(
-            {
-                col: pl.Series(
-                    [cold_dict.get(col)],
-                    dtype=pl.String if col in cat_set else pl.Float32,
-                )
-                for col in needed_cols
-            }
-        )
-        x_row = self.champion.encoder.transform(final_df)
+        x_row = self.champion.encoder.transform_single_dict(cold_dict)
         return x_row, cold_dict
 
     def score_champion(self, request: ScoreRequest) -> tuple[ScoreResponse, np.ndarray]:
