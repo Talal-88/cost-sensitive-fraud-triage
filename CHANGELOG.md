@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-26
+
+### Added
+
+- **Split-Conformal Prediction Wrapper (`src/decision/conformal.py`):** Added `mapie` (`SplitConformalClassifier`, `n_jobs <= 6`) and Mondrian class-conditional conformal quantiles fitted on the held-out `Calibration (15%)` split, emitting `{Legit}`, `{Fraud}`, and `{Legit, Fraud}` prediction sets.
+- **Asymmetric Dollar-Loss Matrix & Financial Ledger (`src/decision/costs.py`):** Added vectorized expected dollar-loss calculations across `AUTO_APPROVE`, `TRIAGE`, and `AUTO_BLOCK`, analytical amount-dependent binary cutoffs, and ex-post realized chargeback, false-decline margin, and analyst review cost accounting.
+- **Capacity-Capped 3-Way Conformal Triage Router (`src/decision/triage.py`):** Implemented batch priority routing selecting top `{Legit, Fraud}` transactions by expected dollar savings up to `max_daily_review_rate` (`2.0%`), plus `Policy`-split tuning of a stateless online triage benefit hurdle for single-transaction serving.
+- **4-System Ablation & Pareto Frontier (`src/decision/ablation.py`, `src/decision/frontier.py`):** Added the 4-stage risk decision ablation benchmark normalized per 100,000 transactions and a review-capacity Pareto frontier sweeper.
+- **Stage C Pipeline CLI & Mathematical Property Suite (`src/decision/pipeline.py`, `tests/test_decision_properties.py`):** Added `python -m src.decision.pipeline` persisting `conformal_triage_bundle.joblib`, `test_triage_decisions.parquet`, and JSON/Markdown ablation reports, verified in GitHub Actions CI alongside zero-capacity invariance and monotonic expected-loss property tests.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

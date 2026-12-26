@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_package_version() -> None:
-    assert src.__version__ == "0.3.0"
+    assert src.__version__ == "0.4.0"
 
 
 def test_expected_package_layout_exists() -> None:
