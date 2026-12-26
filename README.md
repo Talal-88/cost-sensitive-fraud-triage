@@ -49,6 +49,12 @@ Train the Stage B heuristic baseline, regularized `LightGBM` (`n_jobs = 6`) Cham
 uv run python -m src.models.pipeline
 ```
 
+Run Stage C split-conformal calibration (`MAPIE` + Mondrian class-conditional sets), `<= 2.0%` capacity-capped dollar-loss triage, and the 4-system out-of-time ablation benchmark:
+
+```powershell
+uv run python -m src.decision.pipeline
+```
+
 Run lint, format verification, and unit tests:
 
 ```powershell
@@ -98,6 +104,11 @@ src/models/tuning.py        # Thread-bounded sequential Optuna hyperparameter se
 src/models/calibration.py   # Post-hoc Isotonic, log-odds Platt, and Venn-ABERS calibrators
 src/models/metrics.py       # PR-AUC, ROC-AUC, Brier Score, uniform/quantile ECE & reliability bins
 src/models/pipeline.py      # Unified Stage B training, calibration & artifact registry CLI
+src/decision/conformal.py   # Split-conformal set wrapper (MAPIE LAC & Mondrian class-conditional)
+src/decision/costs.py       # Asymmetric expected dollar-loss matrix & ex-post realized ledger
+src/decision/triage.py      # Capacity-capped (<=2.0%) 3-way triage router & Policy hurdle tuner
+src/decision/ablation.py    # 4-system ablation benchmark normalized per 100k transactions
+src/decision/pipeline.py    # Unified Stage C decision bundle & ablation report CLI
 tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and models
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```
