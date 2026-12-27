@@ -61,6 +61,12 @@ Replay out-of-time transactions through the Stage D Champion + Shadow Challenger
 uv run python -m src.serving.replay --limit 500
 ```
 
+Run Stage D out-of-time feature/score drift detection (`PSI`, normalized `Wasserstein-1`, `KS`) and chronological rolling window KPI evaluation:
+
+```powershell
+uv run python -m src.monitoring.pipeline
+```
+
 Start the `FastAPI` scoring service (`POST /score`, `GET /health`, `GET /metrics`):
 
 ```powershell
@@ -128,6 +134,9 @@ src/serving/shadow.py       # Zero-daemon SQLite (WAL) Champion/Challenger shado
 src/serving/engine.py       # Champion-Challenger inference & conformal routing coordinator
 src/serving/app.py          # FastAPI service with lifespan loading & BackgroundTasks shadow log
 src/serving/replay.py       # Out-of-time traffic replay & latency benchmark CLI
+src/monitoring/drift.py     # PSI, normalized Wasserstein-1, KS & categorical drift alerts
+src/monitoring/kpis.py      # Rolling chronological window dollar & conformal KPI tracker
+src/monitoring/pipeline.py  # Unified Stage D drift & KPI monitoring CLI
 tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and API
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```

@@ -56,3 +56,6 @@ jobs:
 
       - name: Smoke-test Stage D serving traffic replay
         run: uv run python -m src.serving.replay --limit 200
+
+      - name: Smoke-test Stage D drift and KPI monitoring pipeline
+        run: uv run python -m src.monitoring.pipeline
