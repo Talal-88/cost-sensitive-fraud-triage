@@ -67,6 +67,12 @@ Run Stage D out-of-time feature/score drift detection (`PSI`, normalized `Wasser
 uv run python -m src.monitoring.pipeline
 ```
 
+Launch the interactive `Streamlit` Triage, Calibration, Shadow & Drift Console:
+
+```powershell
+uv run streamlit run app/dashboard.py
+```
+
 Start the `FastAPI` scoring service (`POST /score`, `GET /health`, `GET /metrics`):
 
 ```powershell
@@ -137,7 +143,10 @@ src/serving/replay.py       # Out-of-time traffic replay & latency benchmark CLI
 src/monitoring/drift.py     # PSI, normalized Wasserstein-1, KS & categorical drift alerts
 src/monitoring/kpis.py      # Rolling chronological window dollar & conformal KPI tracker
 src/monitoring/pipeline.py  # Unified Stage D drift & KPI monitoring CLI
-tests/                      # Pytest suite enforcing zero-Pandas rule, causal invariance, and API
+app/data_loader.py          # Artifact state loader & live capacity what-if simulator
+app/charts.py               # Accessible fintech Plotly figure builders
+app/dashboard.py            # Interactive Streamlit triage, SHAP, shadow & drift console
+tests/                      # Pytest + headless Streamlit AppTest suite
 .github/workflows/ci.yml    # GitHub Actions CI (Ruff + Pytest + synthetic pipeline smoke test)
 ```
 
