@@ -56,3 +56,22 @@ triage:
   selective_shap_decisions:
     - TRIAGE
     - AUTO_BLOCK
+
+monitoring:
+  psi_warn_threshold: 0.10
+  psi_critical_threshold: 0.25
+  wasserstein_warn_threshold: 0.15
+  wasserstein_critical_threshold: 0.35
+  rolling_windows_count: 5
+  monitored_numeric_features:
+    - TransactionAmt
+    - dist1
+    - card_tx_count_10m
+    - card_amt_sum_10m
+    - card_time_since_prev_tx_sec
+    - card_amt_ratio_to_24h_mean
+  monitored_categorical_features:
+    - DeviceType
+    - ProductCD
+    - P_emaildomain
+    - M4

@@ -11,6 +11,7 @@ from src.config import (
     CostMatrixConfig,
     EnginePolicy,
     HardwareConfig,
+    MonitoringConfig,
     SplitRatiosConfig,
     TriagePolicyConfig,
     load_policy,
@@ -79,3 +80,15 @@ def test_runtime_memory_and_thread_helpers() -> None:
     rss_mb = get_process_rss_mb()
     assert 1.0 < rss_mb < 1024.0
     assert check_ram_budget(1024) < 1024.0
+
+
+def test_monitoring_config_validates_ordered_drift_thresholds() -> None:
+    policy = load_policy()
+    assert policy.monitoring.psi_warn_threshold == pytest.approx(0.10)
+    assert policy.monitoring.psi_critical_threshold == pytest.approx(0.25)
+
+    with pytest.raises(ValidationError, match="psi_warn_threshold"):
+        MonitoringConfig(psi_warn_threshold=0.30, psi_critical_threshold=0.25)
+
+    with pytest.raises(ValidationError, match="wasserstein_warn_threshold"):
+        MonitoringConfig(wasserstein_warn_threshold=0.40, wasserstein_critical_threshold=0.35)
