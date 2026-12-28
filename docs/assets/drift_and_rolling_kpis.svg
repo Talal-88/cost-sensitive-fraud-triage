@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="Out-of-Time Drift PSI and Rolling Conformal Coverage">
+<rect x="1" y="1" width="918" height="368" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="28" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Stage D Operational Telemetry — Feature Drift (PSI) &amp; Rolling OOT Windows</text>
+<text x="28" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Status: [CRITICAL] — CRITICAL drift alert triggered on 2 signal(s): ProductCD, dist1</text>
+<text x="28" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Top Monitored Signals by PSI</text>
+<line x1="227.3" y1="98" x2="227.3" y2="322" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="227.3" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#D97706">WARN 0.10</text>
+<line x1="283.3" y1="98" x2="283.3" y2="322" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="283.3" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#DC2626">CRIT 0.25</text>
+<text x="180.0" y="121.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">ProductCD</text>
+<rect x="190.0" y="106.0" width="235.0" height="22" rx="4" fill="#DC2626"/>
+<text x="431.0" y="121.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#DC2626">0.630 [CRITICAL]</text>
+<text x="180.0" y="157.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">dist1</text>
+<rect x="190.0" y="142.0" width="205.6" height="22" rx="4" fill="#DC2626"/>
+<text x="401.6" y="157.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#DC2626">0.551 [CRITICAL]</text>
+<text x="180.0" y="193.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">fraud_prob</text>
+<rect x="190.0" y="178.0" width="72.3" height="22" rx="4" fill="#D97706"/>
+<text x="268.3" y="193.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#D97706">0.194 [WARN]</text>
+<text x="180.0" y="229.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">DeviceType</text>
+<rect x="190.0" y="214.0" width="43.5" height="22" rx="4" fill="#D97706"/>
+<text x="239.5" y="229.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#D97706">0.117 [WARN]</text>
+<text x="180.0" y="265.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">P_emaildomain</text>
+<rect x="190.0" y="250.0" width="5.8" height="22" rx="4" fill="#059669"/>
+<text x="201.8" y="265.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#059669">0.015 [OK]</text>
+<text x="180.0" y="301.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#0F172A">M4</text>
+<rect x="190.0" y="286.0" width="4.9" height="22" rx="4" fill="#059669"/>
+<text x="200.9" y="301.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#059669">0.013 [OK]</text>
+<text x="548.0" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Rolling OOT Windows (Conformal Coverage &amp; Loss / 100k)</text>
+<rect x="548.0" y="106.0" width="334.0" height="206.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="548.0" y1="174.7" x2="882.0" y2="174.7" stroke="#059669" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="876.0" y="169.7" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#059669">Target 95.0%</text>
+<text x="581.4" y="330.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">W1</text>
+<text x="581.4" y="346.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#475569">$338k</text>
+<text x="648.2" y="330.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">W2</text>
+<text x="648.2" y="346.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#475569">$277k</text>
+<text x="715.0" y="330.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">W3</text>
+<text x="715.0" y="346.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#475569">$335k</text>
+<text x="781.8" y="330.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">W4</text>
+<text x="781.8" y="346.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#475569">$321k</text>
+<text x="848.6" y="330.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">W5</text>
+<text x="848.6" y="346.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#475569">$357k</text>
+<polyline points="581.4,198.9 648.2,203.0 715.0,187.0 781.8,182.9 848.6,176.0" fill="none" stroke="#1E40AF" stroke-width="2.5"/>
+<circle cx="581.4" cy="198.9" r="4.5" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="581.4" y="189.9" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E40AF">93.2%</text>
+<circle cx="648.2" cy="203.0" r="4.5" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="648.2" y="194.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E40AF">92.9%</text>
+<circle cx="715.0" cy="187.0" r="4.5" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="715.0" y="178.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E40AF">94.1%</text>
+<circle cx="781.8" cy="182.9" r="4.5" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="781.8" y="173.9" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E40AF">94.4%</text>
+<circle cx="848.6" cy="176.0" r="4.5" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="848.6" y="167.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E40AF">94.9%</text>
+</svg>

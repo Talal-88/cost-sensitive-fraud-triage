@@ -1,4 +1,4 @@
-"""Slice-level error analysis and failure-mode profiling utilities."""
+"""Slice-level error analysis, failure-mode profiling, and SVG benchmark exporters."""
 
 from __future__ import annotations
 
@@ -11,16 +11,22 @@ if TYPE_CHECKING:
         SlicePerformanceRow,
         run_error_analysis,
     )
+    from src.evaluation.visuals import export_portfolio_svgs
 
 __all__ = [
     "ErrorAnalysisReport",
     "ErrorModeBreakdown",
     "SlicePerformanceRow",
+    "export_portfolio_svgs",
     "run_error_analysis",
 ]
 
 
 def __getattr__(name: str) -> Any:
+    if name == "export_portfolio_svgs":
+        from src.evaluation.visuals import export_portfolio_svgs
+
+        return export_portfolio_svgs
     if name in __all__:
         from src.evaluation import error_analysis
 
