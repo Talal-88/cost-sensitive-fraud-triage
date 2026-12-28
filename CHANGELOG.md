@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- **Monitoring Policy Configuration (`configs/policy.yaml`, `src/config.py`, `pyproject.toml`):** Added `streamlit`, `plotly`, and explicit `scipy` dependencies alongside validated `MonitoringConfig` thresholds (`PSI`, IQR-normalized `Wasserstein-1`, rolling replay window counts, and conformal coverage drop tolerance).
+- **Zero-Daemon Statistical Drift Detector (`src/monitoring/drift.py`):** Implemented quantile-binned Population Stability Index (`PSI`), IQR-normalized `Wasserstein-1` distance, two-sample Kolmogorov-Smirnov (`KS`) tests for continuous features and calibrated fraud probabilities, and category-frequency `PSI` for categorical signals.
+- **Rolling Window Business KPI & Conformal Coverage Tracker (`src/monitoring/kpis.py`):** Partitioned chronologically ordered out-of-time streams into sequential replay windows (`W1..W5`) tracking empirical fraud rate, marginal and fraud-class conformal coverage, triage queue load, realized dollar loss per 100k transactions, fraud dollars captured, and per-window score `PSI`.
+- **Stage D Monitoring Pipeline CLI (`src/monitoring/pipeline.py`, `.github/workflows/ci.yml`):** Added `python -m src.monitoring.pipeline` writing `stage_d_monitoring_summary.json` and `STAGE_D_MONITORING_REPORT.md`, verified in GitHub Actions CI.
+- **Interactive Streamlit Operational Console (`app/data_loader.py`, `app/charts.py`, `app/dashboard.py`):** Built a 5-tab memory-bounded risk operations console (*ROI & Capacity Simulator*, *Calibration & Conformal Sets*, *Live Triage Queue & TreeSHAP*, *Shadow Challenger v2*, *Drift & Rolling KPIs*) backed by `Polars`, `Plotly`, and `SQLite (WAL)`, verified headlessly with `streamlit.testing.v1.AppTest`.
+
 ## [0.5.0] - 2026-12-26
 
 ### Added
