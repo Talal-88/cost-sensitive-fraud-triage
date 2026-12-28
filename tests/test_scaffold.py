@@ -23,6 +23,7 @@ def test_expected_package_layout_exists() -> None:
         REPO_ROOT / "src" / "decision",
         REPO_ROOT / "src" / "serving",
         REPO_ROOT / "src" / "monitoring",
+        REPO_ROOT / "src" / "evaluation",
         REPO_ROOT / "app",
         REPO_ROOT / "tests",
     ]
@@ -61,3 +62,4 @@ def test_github_actions_ci_workflow_is_valid() -> None:
     assert any("src.decision.pipeline" in cmd for cmd in commands)
     assert any("src.serving.replay" in cmd for cmd in commands)
     assert any("src.monitoring.pipeline" in cmd for cmd in commands)
+    assert any("src.evaluation.error_analysis" in cmd for cmd in commands)

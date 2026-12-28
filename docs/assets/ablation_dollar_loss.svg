@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="Out-of-Time 4-System Dollar-Loss Ablation">
+<rect x="1" y="1" width="918" height="358" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="28" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Out-of-Time 4-System Ablation — Realized Net Loss per 100,000 Transactions</text>
+<text x="28" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Includes approved fraud principal + $15 chargeback fee, 10% lost merchant margin on false declines, and $2.50 triage ops cost</text>
+<line x1="305.0" y1="84" x2="305.0" y2="306" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="305.0" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">$0k</text>
+<line x1="410.0" y1="84" x2="410.0" y2="306" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="410.0" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">$187k</text>
+<line x1="515.0" y1="84" x2="515.0" y2="306" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="515.0" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">$374k</text>
+<line x1="620.0" y1="84" x2="620.0" y2="306" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="620.0" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">$561k</text>
+<line x1="725.0" y1="84" x2="725.0" y2="306" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="725.0" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">$748k</text>
+<text x="291.0" y="116.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">(a) Heuristic Rule Baseline @ 0.50 Cutoff</text>
+<rect x="305.0" y="94.0" width="365.2" height="34" rx="5" fill="#64748B"/>
+<text x="680.2" y="109.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">$650,491</text>
+<text x="680.2" y="124.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Baseline | Fraud $ Capt. 32.9%</text>
+<text x="291.0" y="170.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">(b) Uncalibrated LightGBM @ 0.50 Cutoff</text>
+<rect x="305.0" y="148.0" width="214.1" height="34" rx="5" fill="#D97706"/>
+<text x="529.1" y="163.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">$381,319</text>
+<text x="529.1" y="178.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Saves +$269,172 | Review 0.0% | Fraud $ Capt. 65.4%</text>
+<text x="291.0" y="224.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">(c) Calibrated Cost-Sensitive Cutoff</text>
+<rect x="305.0" y="202.0" width="191.2" height="34" rx="5" fill="#2563EB"/>
+<text x="506.2" y="217.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">$340,484</text>
+<text x="506.2" y="232.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Saves +$310,007 | Review 0.0% | Fraud $ Capt. 73.9%</text>
+<text x="291.0" y="278.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">(d) Full Calibrated + Conformal Triage Engine</text>
+<rect x="305.0" y="256.0" width="182.8" height="34" rx="5" fill="#059669"/>
+<text x="497.8" y="271.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">$325,532</text>
+<text x="497.8" y="286.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Saves +$324,959 | Review 2.0% | Fraud $ Capt. 76.1%</text>
+</svg>

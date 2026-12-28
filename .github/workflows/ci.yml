@@ -59,3 +59,6 @@ jobs:
 
       - name: Smoke-test Stage D drift and KPI monitoring pipeline
         run: uv run python -m src.monitoring.pipeline
+
+      - name: Smoke-test out-of-time slice error analysis
+        run: uv run python -m src.evaluation.error_analysis

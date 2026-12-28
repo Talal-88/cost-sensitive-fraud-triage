@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="Out-of-Time Probability Calibration Reliability Curve">
+<rect x="1" y="1" width="918" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="28" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Out-of-Time Probability Calibration &amp; Reliability Curve (test Split)</text>
+<text x="28" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Calibrated fraud probabilities p_hat align directly with empirical fraud rates for asymmetric expected dollar-loss routing</text>
+<line x1="88.0" y1="82.0" x2="88.0" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="342.0" x2="560.0" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="88.0" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.0</text>
+<text x="78.0" y="346.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.0</text>
+<line x1="182.4" y1="82.0" x2="182.4" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="290.0" x2="560.0" y2="290.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="182.4" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.2</text>
+<text x="78.0" y="294.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.2</text>
+<line x1="276.8" y1="82.0" x2="276.8" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="238.0" x2="560.0" y2="238.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="276.8" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.4</text>
+<text x="78.0" y="242.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.4</text>
+<line x1="371.2" y1="82.0" x2="371.2" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="186.0" x2="560.0" y2="186.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="371.2" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.6</text>
+<text x="78.0" y="190.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.6</text>
+<line x1="465.6" y1="82.0" x2="465.6" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="134.0" x2="560.0" y2="134.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="465.6" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.8</text>
+<text x="78.0" y="138.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">0.8</text>
+<line x1="560.0" y1="82.0" x2="560.0" y2="342.0" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="88.0" y1="82.0" x2="560.0" y2="82.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="560.0" y="362.0" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">1.0</text>
+<text x="78.0" y="86.0" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748B">1.0</text>
+<rect x="88.0" y="82.0" width="472.0" height="260.0" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<line x1="88.0" y1="342.0" x2="560.0" y2="82.0" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,5"/>
+<text x="324.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Mean Predicted Fraud Probability (p_hat)</text>
+<text x="24" y="212.0" text-anchor="middle" transform="rotate(-90 24 212.0)" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Empirical Fraud Rate</text>
+<rect x="592.0" y="96.0" width="300" height="236" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="608.0" y="122.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Calibration Scorecard (OOT test)</text>
+<polyline points="116.0,335.6 150.3,330.3 201.1,310.2 249.9,311.6 302.4,282.5 349.3,251.6 395.4,251.2 445.3,227.7 494.4,173.1 517.6,154.6" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+<circle cx="116.0" cy="335.6" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="150.3" cy="330.3" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="201.1" cy="310.2" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="249.9" cy="311.6" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="302.4" cy="282.5" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="349.3" cy="251.6" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="395.4" cy="251.2" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="445.3" cy="227.7" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="494.4" cy="173.1" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="517.6" cy="154.6" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="608.0" y1="152.0" x2="632.0" y2="152.0" stroke="#DC2626" stroke-width="3"/>
+<text x="640.0" y="156.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Uncalibrated LightGBM</text>
+<text x="640.0" y="174.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#475569">ECE=0.06061 | Brier=0.04986</text>
+<polyline points="100.3,333.9 164.3,312.9 202.3,266.3 243.1,258.1 291.2,226.4 348.9,209.3 407.2,150.7 452.9,156.3 498.9,155.3 548.7,137.7" fill="none" stroke="#1E40AF" stroke-width="2.4"/>
+<circle cx="100.3" cy="333.9" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="164.3" cy="312.9" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="202.3" cy="266.3" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="243.1" cy="258.1" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="291.2" cy="226.4" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="348.9" cy="209.3" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="407.2" cy="150.7" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="452.9" cy="156.3" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="498.9" cy="155.3" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="548.7" cy="137.7" r="4.0" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="608.0" y1="212.0" x2="632.0" y2="212.0" stroke="#1E40AF" stroke-width="3"/>
+<text x="640.0" y="216.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Isotonic Calibrated (Active)</text>
+<text x="640.0" y="234.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#475569">ECE=0.00892 | Brier=0.04317</text>
+<polyline points="100.8,334.1 150.4,306.6 206.0,269.3 254.0,264.2 302.1,233.2 348.3,230.1 396.7,171.5 438.7,153.6" fill="none" stroke="#059669" stroke-width="2.4"/>
+<circle cx="100.8" cy="334.1" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="150.4" cy="306.6" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="206.0" cy="269.3" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="254.0" cy="264.2" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="302.1" cy="233.2" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="348.3" cy="230.1" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="396.7" cy="171.5" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="438.7" cy="153.6" r="4.0" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="608.0" y1="272.0" x2="632.0" y2="272.0" stroke="#059669" stroke-width="3"/>
+<text x="640.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Log-Odds Platt Calibrated</text>
+<text x="640.0" y="294.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#475569">ECE=0.00560 | Brier=0.04296</text>
+</svg>
