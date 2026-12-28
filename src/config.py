@@ -202,6 +202,45 @@ class TriagePolicyConfig(BaseModel):
         return self
 
 
+class MonitoringConfig(BaseModel):
+    """Out-of-time feature/score drift alert thresholds and rolling KPI window settings."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    psi_warn_threshold: float = Field(default=0.10, gt=0.0, lt=2.0)
+    psi_critical_threshold: float = Field(default=0.25, gt=0.0, lt=5.0)
+    wasserstein_warn_threshold: float = Field(default=0.15, gt=0.0, lt=5.0)
+    wasserstein_critical_threshold: float = Field(default=0.35, gt=0.0, lt=10.0)
+    rolling_windows_count: int = Field(default=5, ge=2, le=50)
+    monitored_numeric_features: tuple[str, ...] = (
+        "TransactionAmt",
+        "dist1",
+        "card_tx_count_10m",
+        "card_amt_sum_10m",
+        "card_time_since_prev_tx_sec",
+        "card_amt_ratio_to_24h_mean",
+    )
+    monitored_categorical_features: tuple[str, ...] = (
+        "DeviceType",
+        "ProductCD",
+        "P_emaildomain",
+        "M4",
+    )
+
+    @model_validator(mode="after")
+    def _validate_threshold_ordering(self) -> MonitoringConfig:
+        if self.psi_warn_threshold >= self.psi_critical_threshold:
+            msg = "psi_warn_threshold must be strictly less than psi_critical_threshold"
+            raise ValueError(msg)
+        if self.wasserstein_warn_threshold >= self.wasserstein_critical_threshold:
+            msg = (
+                "wasserstein_warn_threshold must be strictly less than "
+                "wasserstein_critical_threshold"
+            )
+            raise ValueError(msg)
+        return self
+
+
 class EnginePolicy(BaseModel):
     """Root configuration schema for the Fraud Risk & Conformal Triage Engine."""
 
@@ -216,6 +255,7 @@ class EnginePolicy(BaseModel):
     conformal: ConformalConfig
     costs: CostMatrixConfig
     triage: TriagePolicyConfig
+    monitoring: MonitoringConfig = Field(default_factory=MonitoringConfig)
 
 
 def load_policy(path: str | Path | None = None) -> EnginePolicy:
