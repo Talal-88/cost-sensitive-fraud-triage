@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-28
+
+### Added
+
+- **Unified End-to-End Orchestrator & Hardware Profiler (`src/pipeline.py`, `tests/test_end_to_end_pipeline.py`):** Added `python -m src.pipeline` executing Stage A through Stage D in a single command (`--mode synthetic` or `--mode ieee`) while recording per-stage wall-clock runtime and verified post-stage RSS (`514.3 MiB` peak single-process RSS across 100,000 rows in `20.60 s`).
+- **Slice-Level Error Analysis & Failure-Mode Profiler (`src/evaluation/error_analysis.py`, `tests/test_error_analysis.py`):** Added out-of-time dollar-loss decomposition across missed-fraud chargebacks, legitimate false-decline margin losses, and triage ops/residual costs, plus multi-dimensional slice diagnostics across ticket tiers, cold-start vs. established cards, pre-drift vs. late concept-drift windows, and conformal capacity boundaries (verified in GitHub Actions CI).
+- **Multi-Stage Containerization (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `tests/test_docker_configs.py`):** Added a non-root multi-stage `python:3.12-slim-bookworm` + `uv` production container (`libgomp1` + `6`-thread pins) and resource-capped (`cpus: 6.0`, `mem_limit: 1024m`) `pipeline-init`, `fraud-api` (`:8000`), and `fraud-console` (`:8501`) Compose services while keeping native zero-daemon `uv run` first-class.
+- **Deterministic Data-Driven SVG Benchmark Charts (`src/evaluation/visuals.py`, `docs/assets/*.svg`, `tests/test_visuals.py`):** Added an XML-verified vector chart exporter generating `ablation_dollar_loss.svg`, `calibration_reliability.svg`, and `drift_and_rolling_kpis.svg` directly from materialized run artifacts.
+- **Architecture Deep-Dive, IEEE-CIS CSV Runbook & Flagship README (`docs/ARCHITECTURE_AND_RUNBOOK.md`, `README.md`, `tests/test_readme_contract.py`):** Completed mathematical documentation, step-by-step Kaggle IEEE-CIS CSV ingestion instructions (`590,540` rows), Mermaid 4-stage architecture diagram, real measured 4-system ablation table, and dedicated *Error Analysis & Trade-offs* analysis.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added
