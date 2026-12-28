@@ -1,0 +1,90 @@
+services:
+  pipeline-init:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cost-sensitive-fraud-triage:latest
+    profiles:
+      - init
+    command:
+      - python
+      - -m
+      - src.pipeline
+      - --mode
+      - synthetic
+      - --n-rows
+      - "100000"
+      - --replay-limit
+      - "500"
+    cpus: "6.0"
+    mem_limit: 1024m
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+
+  fraud-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cost-sensitive-fraud-triage:latest
+    command:
+      - uvicorn
+      - src.serving.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "8000:8000"
+    cpus: "6.0"
+    mem_limit: 1024m
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  fraud-console:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cost-sensitive-fraud-triage:latest
+    command:
+      - streamlit
+      - run
+      - app/dashboard.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    ports:
+      - "8501:8501"
+    cpus: "6.0"
+    mem_limit: 1024m
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      fraud-api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
